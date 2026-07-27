@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --fondo: oklch(0.985 0.008 180);
+  --primer-plano: oklch(0.22 0.035 215);
+  --tarjeta: oklch(1 0 0);
+  --tarjeta-primer-plano: oklch(0.22 0.035 215);
+  --emergente: oklch(1 0 0);
+  --emergente-primer-plano: oklch(0.22 0.035 215);
+  --primario: oklch(0.46 0.105 183);
+  --primario-primer-plano: oklch(0.99 0.005 180);
+  --secundario: oklch(0.95 0.022 181);
+  --secundario-primer-plano: oklch(0.31 0.065 183);
+  --atenuado: oklch(0.96 0.01 205);
+  --atenuado-primer-plano: oklch(0.48 0.025 215);
+  --acento: oklch(0.93 0.035 178);
+  --acento-primer-plano: oklch(0.29 0.07 183);
+  --destructivo: oklch(0.58 0.22 27);
+  --destructivo-primer-plano: oklch(0.98 0.01 27);
+  --borde: oklch(0.89 0.018 200);
+  --entrada: oklch(0.89 0.018 200);
+  --anillo: oklch(0.54 0.115 183);
+  --aviso: oklch(0.93 0.06 82);
+  --aviso-primer-plano: oklch(0.35 0.08 65);
+  --radio: 0.75rem;
+}
+
+@theme inline {
+  --color-background: var(--fondo);
+  --color-foreground: var(--primer-plano);
+  --color-card: var(--tarjeta);
+  --color-card-foreground: var(--tarjeta-primer-plano);
+  --color-popover: var(--emergente);
+  --color-popover-foreground: var(--emergente-primer-plano);
+  --color-primary: var(--primario);
+  --color-primary-foreground: var(--primario-primer-plano);
+  --color-secondary: var(--secundario);
+  --color-secondary-foreground: var(--secundario-primer-plano);
+  --color-muted: var(--atenuado);
+  --color-muted-foreground: var(--atenuado-primer-plano);
+  --color-accent: var(--acento);
+  --color-accent-foreground: var(--acento-primer-plano);
+  --color-destructive: var(--destructivo);
+  --color-destructive-foreground: var(--destructivo-primer-plano);
+  --color-border: var(--borde);
+  --color-input: var(--entrada);
+  --color-ring: var(--anillo);
+  --color-warning: var(--aviso);
+  --color-warning-foreground: var(--aviso-primer-plano);
+  --radius-sm: calc(var(--radio) - 4px);
+  --radius-md: calc(var(--radio) - 2px);
+  --radius-lg: var(--radio);
+  --radius-xl: calc(var(--radio) + 4px);
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply min-h-screen bg-background font-sans text-foreground antialiased;
+    background-image:
+      radial-gradient(circle at 10% 0%, color-mix(in oklab, var(--acento) 60%, transparent) 0, transparent 28rem),
+      linear-gradient(180deg, color-mix(in oklab, var(--fondo) 82%, white) 0%, var(--fondo) 30%);
+  }
+
+  button,
+  a,
+  input,
+  select {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primario) 22%, transparent);
+  }
+}
+
+@layer utilities {
+  .rejilla-contenido {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .texto-equilibrado {
+    text-wrap: balance;
+  }
+}
